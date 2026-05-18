@@ -28,7 +28,14 @@ export default function AddressAutocomplete({
         ac.addListener('place_changed', () => {
           const place = ac.getPlace();
           if (!place || !place.geometry?.location) return;
-          const label = place.formatted_address || place.name || inputRef.current.value;
+          const name = place.name?.trim();
+          const formatted = place.formatted_address?.trim();
+          let label;
+          if (name && formatted && !formatted.includes(name)) {
+            label = `${name}, ${formatted}`;
+          } else {
+            label = formatted || name || inputRef.current.value;
+          }
           const next = {
             label,
             placeId: place.place_id,
